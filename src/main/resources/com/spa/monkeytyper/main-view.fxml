@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.spa.monkeytyper.controller.MainController"
+           styleClass="root-pane"
+           stylesheets="@styles.css">
+
+    <VBox fx:id="testPane" alignment="CENTER" spacing="30">
+
+        <Label fx:id="timerLabel"
+               text="30"
+               styleClass="timer-label"/>
+
+        <VBox alignment="CENTER" maxWidth="820">
+            <TextFlow fx:id="textFlow"
+                      styleClass="text-flow"
+                      prefWidth="800"
+                      lineSpacing="8"/>
+        </VBox>
+
+        <Label fx:id="hintLabel"
+               text="Click here or start typing..."
+               styleClass="hint-label"/>
+
+        <HBox alignment="CENTER" spacing="20">
+            <Button fx:id="restartButton"
+                    text="↺  Restart"
+                    styleClass="control-button"
+                    onAction="#handleRestart"/>
+            <ComboBox fx:id="durationCombo"
+                      styleClass="control-button"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="resultsPane"
+          alignment="CENTER"
+          spacing="30"
+          visible="false"
+          managed="false">
+
+        <Label text="Results" styleClass="results-title"/>
+
+        <HBox alignment="CENTER" spacing="60">
+            <VBox alignment="CENTER" spacing="8">
+                <Label fx:id="wpmLabel" text="0" styleClass="stat-value"/>
+                <Label text="WPM" styleClass="stat-desc"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="8">
+                <Label fx:id="accuracyLabel" text="0%" styleClass="stat-value"/>
+                <Label text="Accuracy" styleClass="stat-desc"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="8">
+                <Label fx:id="correctCharsLabel" text="0" styleClass="stat-value-small"/>
+                <Label text="Correct chars" styleClass="stat-desc"/>
+            </VBox>
+        </HBox>
+
+        <Button text="↺  Try Again"
+                styleClass="control-button"
+                onAction="#handleRestart"/>
+    </VBox>
+
+</StackPane>
